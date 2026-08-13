@@ -1,0 +1,183 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --novo-orange: #FF6400;
+  --novo-navy: #0F172A;
+  --novo-graphite: #24324A;
+  --novo-gray: #687280;
+  --novo-white: #F5F7FA;
+
+  --radius-brand: 0.625rem;
+  --transition-brand: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+  --container-max: 1280px;
+  --container-padding: clamp(1.25rem, 5vw, 5rem);
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--novo-white);
+  color: var(--novo-navy);
+  overflow-x: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@layer utilities {
+  .container-brand {
+    width: 100%;
+    max-width: var(--container-max);
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: var(--container-padding);
+    padding-right: var(--container-padding);
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .heading-display {
+    font-size: clamp(2.75rem, 6vw, 5rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    font-variation-settings: 'opsz' 32;
+  }
+
+  .heading-xl {
+    font-size: clamp(2.25rem, 5vw, 3.75rem);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    font-variation-settings: 'opsz' 32;
+  }
+
+  .heading-lg {
+    font-size: clamp(1.75rem, 3.5vw, 2.75rem);
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    font-variation-settings: 'opsz' 24;
+  }
+
+  .heading-md {
+    font-size: clamp(1.375rem, 2.5vw, 2rem);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+  }
+
+  .section-py {
+    padding-top: clamp(5rem, 10vw, 9rem);
+    padding-bottom: clamp(5rem, 10vw, 9rem);
+  }
+
+  .focus-brand:focus-visible {
+    outline: 2px solid var(--novo-orange);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    padding: 0.875rem 1.75rem;
+    background-color: var(--novo-orange);
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 0.9375rem;
+    border-radius: var(--radius-brand);
+    transition: all 200ms var(--transition-brand);
+    min-height: 3rem;
+    min-width: 11rem;
+    justify-content: center;
+    white-space: nowrap;
+    cursor: pointer;
+    border: none;
+    text-decoration: none;
+  }
+
+  .btn-primary:hover {
+    background-color: #e55b00;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 20px rgb(255 100 0 / 0.3);
+  }
+
+  .btn-primary:active {
+    transform: translateY(0);
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    padding: 0.875rem 1.75rem;
+    background-color: transparent;
+    color: var(--novo-white);
+    font-weight: 600;
+    font-size: 0.9375rem;
+    border-radius: var(--radius-brand);
+    border: 1.5px solid rgba(245, 247, 250, 0.25);
+    transition: all 200ms var(--transition-brand);
+    min-height: 3rem;
+    min-width: 10rem;
+    justify-content: center;
+    white-space: nowrap;
+    cursor: pointer;
+    text-decoration: none;
+  }
+
+  .btn-secondary:hover {
+    border-color: rgba(245, 247, 250, 0.5);
+    background-color: rgba(245, 247, 250, 0.05);
+    transform: translateY(-1px);
+  }
+
+  .btn-ghost-dark {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    background-color: transparent;
+    color: var(--novo-navy);
+    font-weight: 600;
+    font-size: 0.9375rem;
+    border-radius: var(--radius-brand);
+    border: 1.5px solid rgba(15, 23, 42, 0.2);
+    transition: all 200ms var(--transition-brand);
+    min-height: 3rem;
+    justify-content: center;
+    cursor: pointer;
+    text-decoration: none;
+  }
+
+  .btn-ghost-dark:hover {
+    border-color: var(--novo-orange);
+    color: var(--novo-orange);
+    transform: translateY(-1px);
+  }
+}
