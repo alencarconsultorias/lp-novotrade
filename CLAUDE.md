@@ -4,6 +4,8 @@
 
 Landing page da **Novo Trade** — empresa de Trade Marketing inteligente. Single-page em Next.js com foco em conversão via WhatsApp.
 
+**Versão atual:** `1.0.0` (`package.json`)
+
 ## Stack
 
 - **Next.js 16** (App Router) · **React 19** · **TypeScript 5**
@@ -63,3 +65,7 @@ npm run lint     # ESLint
 
 - Confirmar número WhatsApp em `src/lib/config.ts` (linha 2: `WHATSAPP_RAW`)
 - Adicionar `public/og-image.png` (1200×630) e `public/favicon.svg`
+
+## Changelog
+
+- **1.0.0** — primeira versão estável da landing page (seções completas, design tokens, integração WhatsApp).
