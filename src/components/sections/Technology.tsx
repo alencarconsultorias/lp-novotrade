@@ -19,7 +19,7 @@ const MOCK_BAR_HEIGHTS = [40, 55, 45, 70, 60, 85, 78]
 function MockDashboard({ visible }: { visible: boolean }) {
   return (
     <div
-      className="rounded-2xl bg-novo-navy border border-novo-white/8 overflow-hidden shadow-2xl"
+      className="rounded-2xl bg-novo-navy border border-novo-white/8 overflow-hidden shadow-card-hover"
       role="presentation"
       aria-hidden="true"
     >
@@ -112,12 +112,12 @@ export function Technology() {
   return (
     <section
       id="tecnologia"
-      className="bg-novo-graphite section-py relative overflow-hidden"
+      className="bg-novo-white section-py relative overflow-hidden"
       aria-labelledby="tech-heading"
     >
       {/* Textura de fundo */}
       <div
-        className="absolute inset-0 bg-grid-white opacity-30"
+        className="absolute inset-0 bg-grid-dark opacity-40"
         style={{ backgroundSize: '48px 48px' }}
         aria-hidden="true"
       />
@@ -132,11 +132,10 @@ export function Technology() {
                 <>
                   Tecnologia dentro da operação.
                   <br />
-                  <span className="text-novo-white/50">Não uma plataforma desconectada do campo.</span>
+                  <span className="text-novo-gray">Não uma plataforma desconectada do campo.</span>
                 </>
               }
               align="left"
-              variant="light"
               id="tech-heading"
             />
 
@@ -159,8 +158,8 @@ export function Technology() {
                   <div className="flex gap-4">
                     <div className="w-1 flex-shrink-0 rounded-full bg-novo-orange/40 mt-1" />
                     <div>
-                      <h3 className="text-base font-semibold text-novo-white mb-1">{item.title}</h3>
-                      <p className="text-sm text-novo-white/50 leading-relaxed">{item.description}</p>
+                      <h3 className="text-base font-semibold text-novo-navy mb-1">{item.title}</h3>
+                      <p className="text-sm text-novo-gray leading-relaxed">{item.description}</p>
                     </div>
                   </div>
                 </Reveal>

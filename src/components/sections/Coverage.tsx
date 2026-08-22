@@ -81,11 +81,11 @@ export function Coverage() {
 
   return (
     <section
-      className="bg-novo-navy section-py relative overflow-hidden"
+      className="bg-novo-white section-py relative overflow-hidden"
       aria-labelledby="coverage-heading"
     >
       <div
-        className="absolute inset-0 bg-grid-white opacity-40"
+        className="absolute inset-0 bg-grid-dark opacity-50"
         style={{ backgroundSize: '48px 48px' }}
         aria-hidden="true"
       />
@@ -105,11 +105,10 @@ export function Coverage() {
                 <>
                   Estratégia centralizada.
                   <br />
-                  <span className="text-novo-white/50">Execução onde sua marca precisa estar.</span>
+                  <span className="text-novo-gray">Execução onde sua marca precisa estar.</span>
                 </>
               }
               align="left"
-              variant="light"
               id="coverage-heading"
             />
 
@@ -139,8 +138,8 @@ export function Coverage() {
                     <div className="w-2 h-2 rounded-full bg-novo-orange animate-ping-soft" />
                   </div>
                   <div>
-                    <h3 className="font-semibold text-novo-white text-sm mb-1">{item.title}</h3>
-                    <p className="text-xs text-novo-white/45 leading-relaxed">{item.description}</p>
+                    <h3 className="font-semibold text-novo-navy text-sm mb-1">{item.title}</h3>
+                    <p className="text-xs text-novo-gray leading-relaxed">{item.description}</p>
                   </div>
                 </motion.div>
               ))}

@@ -9,17 +9,17 @@ export function FinalCTA() {
   return (
     <section
       id="contato"
-      className="bg-novo-navy section-py relative overflow-hidden"
+      className="bg-novo-white section-py relative overflow-hidden"
       aria-labelledby="finalcta-heading"
     >
       {/* Gradiente de profundidade */}
       <div
         className="absolute inset-0"
-        style={{ background: 'radial-gradient(ellipse 70% 60% at 50% 0%, rgba(255,100,0,0.06) 0%, transparent 70%)' }}
+        style={{ background: 'radial-gradient(ellipse 70% 60% at 50% 0%, rgba(255,100,0,0.09) 0%, transparent 70%)' }}
         aria-hidden="true"
       />
       <div
-        className="absolute inset-0 bg-grid-white opacity-30"
+        className="absolute inset-0 bg-grid-dark opacity-40"
         style={{ backgroundSize: '48px 48px' }}
         aria-hidden="true"
       />
@@ -34,15 +34,15 @@ export function FinalCTA() {
         </Reveal>
 
         <Reveal delay={0.1}>
-          <h2 className="heading-display text-novo-white mb-6 text-balance max-w-3xl mx-auto" id="finalcta-heading">
+          <h2 className="heading-display text-novo-navy mb-6 text-balance max-w-3xl mx-auto" id="finalcta-heading">
             Sua gôndola já gera informação.
             <br />
-            <span className="text-novo-white/45">A questão é se você está conseguindo enxergá-la.</span>
+            <span className="text-novo-gray">A questão é se você está conseguindo enxergá-la.</span>
           </h2>
         </Reveal>
 
         <Reveal delay={0.2}>
-          <p className="text-lg text-novo-white/50 leading-relaxed max-w-xl mx-auto mb-10">
+          <p className="text-lg text-novo-gray leading-relaxed max-w-xl mx-auto mb-10">
             Conecte execução, evidências e dados em uma operação de Trade Marketing construída para sua indústria.
           </p>
         </Reveal>
@@ -62,8 +62,8 @@ export function FinalCTA() {
         </Reveal>
 
         <Reveal delay={0.4}>
-          <div className="pt-10 border-t border-novo-white/8">
-            <p className="text-sm text-novo-white/30 font-medium tracking-wide">
+          <div className="pt-10 border-t border-novo-navy/10">
+            <p className="text-sm text-novo-gray/70 font-medium tracking-wide">
               Presença que protege. Performance que transforma.
             </p>
           </div>

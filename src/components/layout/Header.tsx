@@ -34,8 +34,8 @@ export function Header() {
         transition={{ duration: 0.4, delay: 0.1, ease: [0.25, 0.46, 0.45, 0.94] }}
         className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
           scrolled
-            ? 'bg-novo-navy/95 backdrop-blur-md shadow-[0_1px_0_0_rgba(255,255,255,0.06)]'
-            : 'bg-transparent'
+            ? 'bg-novo-white/95 backdrop-blur-md shadow-[0_1px_12px_0_rgba(15,23,42,0.06)] border-b border-novo-navy/5'
+            : 'bg-novo-white/70 backdrop-blur-sm border-b border-transparent'
         }`}
       >
         <div className="container-brand flex items-center justify-between h-16 lg:h-20">
@@ -44,7 +44,7 @@ export function Header() {
             aria-label="Novo Trade — página inicial"
             className="focus-brand"
           >
-            <Logo variant="light" className="h-9 w-auto" />
+            <Logo className="h-9" />
           </Link>
 
           {/* Desktop nav */}
@@ -53,7 +53,7 @@ export function Header() {
               <Link
                 key={link.href}
                 href={link.href}
-                className="text-sm font-medium text-novo-white/70 hover:text-novo-white transition-colors duration-200 focus-brand"
+                className="text-sm font-medium text-novo-graphite/70 hover:text-novo-navy transition-colors duration-200 focus-brand"
               >
                 {link.label}
               </Link>
@@ -81,15 +81,15 @@ export function Header() {
           >
             <motion.span
               animate={menuOpen ? { rotate: 45, y: 7 } : { rotate: 0, y: 0 }}
-              className="block w-6 h-0.5 bg-novo-white transition-all"
+              className="block w-6 h-0.5 bg-novo-navy transition-all"
             />
             <motion.span
               animate={menuOpen ? { opacity: 0 } : { opacity: 1 }}
-              className="block w-6 h-0.5 bg-novo-white"
+              className="block w-6 h-0.5 bg-novo-navy"
             />
             <motion.span
               animate={menuOpen ? { rotate: -45, y: -7 } : { rotate: 0, y: 0 }}
-              className="block w-6 h-0.5 bg-novo-white transition-all"
+              className="block w-6 h-0.5 bg-novo-navy transition-all"
             />
           </button>
         </div>
@@ -103,7 +103,7 @@ export function Header() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-30 bg-novo-navy flex flex-col pt-20"
+            className="fixed inset-0 z-30 bg-novo-white flex flex-col pt-20"
           >
             <nav className="flex flex-col px-6 py-8 gap-2" aria-label="Menu mobile">
               {NAV_LINKS.map((link, i) => (
@@ -116,7 +116,7 @@ export function Header() {
                   <Link
                     href={link.href}
                     onClick={() => setMenuOpen(false)}
-                    className="block text-2xl font-semibold text-novo-white py-3 border-b border-novo-white/10 hover:text-novo-orange transition-colors focus-brand"
+                    className="block text-2xl font-semibold text-novo-navy py-3 border-b border-novo-navy/10 hover:text-novo-orange transition-colors focus-brand"
                   >
                     {link.label}
                   </Link>

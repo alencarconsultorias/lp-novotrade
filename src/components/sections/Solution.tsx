@@ -51,11 +51,11 @@ export function Solution() {
   return (
     <section
       id="diferenciais"
-      className="bg-novo-navy section-py relative overflow-hidden"
+      className="bg-novo-white section-py relative overflow-hidden"
       aria-labelledby="solution-heading"
     >
       {/* Linha de destaque lateral */}
-      <div className="absolute left-0 top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-novo-orange/20 to-transparent" aria-hidden="true" />
+      <div className="absolute left-0 top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-novo-orange/25 to-transparent" aria-hidden="true" />
 
       <div className="container-brand">
         <SectionHeading
@@ -68,7 +68,6 @@ export function Solution() {
             </>
           }
           subtitle="A Novo Trade integra campo, tecnologia e gestão em uma operação que transforma execução em informação — e informação em vantagem competitiva."
-          variant="light"
           id="solution-heading"
         />
 
@@ -80,7 +79,7 @@ export function Solution() {
             <motion.div
               key={pillar.number}
               variants={staggerItem}
-              className="group relative flex flex-col gap-6 p-8 rounded-brand bg-novo-graphite border border-novo-white/5 hover:border-novo-orange/20 transition-all duration-300"
+              className="group relative flex flex-col gap-6 p-8 rounded-brand bg-novo-graphite border border-novo-white/5 hover:border-novo-orange/30 shadow-card hover:shadow-card-hover transition-all duration-300"
             >
               {/* Número decorativo */}
               <span className="absolute top-6 right-7 text-5xl font-black text-novo-white/5 select-none" aria-hidden="true">

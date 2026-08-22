@@ -127,21 +127,21 @@ export function Hero() {
   return (
     <section
       id="inicio"
-      className="relative min-h-screen bg-novo-navy flex items-center overflow-hidden"
+      className="relative min-h-screen bg-novo-white flex items-center overflow-hidden"
       aria-label="Seção principal"
     >
       {/* Grid background */}
       <div
-        className="absolute inset-0 bg-grid-white opacity-100"
+        className="absolute inset-0 bg-grid-dark opacity-100"
         style={{ backgroundSize: '48px 48px' }}
         aria-hidden="true"
       />
 
       {/* Gradiente radial de fundo */}
       <div
-        className="absolute inset-0 bg-radial-[ellipse_at_top_right] from-novo-graphite/30 via-transparent to-transparent"
+        className="absolute inset-0"
         aria-hidden="true"
-        style={{ background: 'radial-gradient(ellipse 60% 60% at 80% 20%, rgba(36,50,74,0.5) 0%, transparent 70%)' }}
+        style={{ background: 'radial-gradient(ellipse 60% 60% at 80% 20%, rgba(255,100,0,0.07) 0%, transparent 70%)' }}
       />
 
       <div className="container-brand relative z-10 pt-28 pb-20 lg:pt-36 lg:pb-28">
@@ -166,7 +166,7 @@ export function Hero() {
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.65, delay: 0.35, ease: [0.25, 0.46, 0.45, 0.94] }}
-              className="heading-display text-novo-white text-balance"
+              className="heading-display text-novo-navy text-balance"
             >
               Onde a Gôndola vira{' '}
               <span className="text-novo-orange">Inteligência</span>
@@ -177,7 +177,7 @@ export function Hero() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.5 }}
-              className="text-lg lg:text-xl leading-relaxed text-novo-white/60 max-w-xl text-balance"
+              className="text-lg lg:text-xl leading-relaxed text-novo-gray max-w-xl text-balance"
             >
               Tecnologia, gestão e execução para transformar operações de Trade Marketing em inteligência de campo para a indústria.
             </motion.p>
@@ -200,7 +200,7 @@ export function Hero() {
               </Link>
               <Link
                 href="#como-funciona"
-                className="btn-secondary focus-brand"
+                className="btn-ghost-dark focus-brand"
               >
                 Conhecer a operação
               </Link>
@@ -220,7 +220,7 @@ export function Hero() {
               ].map((item) => (
                 <span
                   key={item}
-                  className="text-xs font-medium text-novo-white/40 flex items-center gap-1.5"
+                  className="text-xs font-medium text-novo-graphite/50 flex items-center gap-1.5"
                 >
                   <span className="w-1 h-1 rounded-full bg-novo-orange flex-shrink-0" />
                   {item}
@@ -242,7 +242,7 @@ export function Hero() {
       </div>
 
       {/* Linha divisória suave no bottom */}
-      <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-novo-white/8 to-transparent" />
+      <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-novo-navy/10 to-transparent" />
     </section>
   )
 }

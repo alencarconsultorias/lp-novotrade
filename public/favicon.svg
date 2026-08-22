@@ -1,6 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
-  <rect width="32" height="32" rx="6" fill="#0F172A"/>
-  <rect x="7" y="8" width="4" height="16" rx="1" fill="#FF6400"/>
-  <rect x="13" y="12" width="4" height="12" rx="1" fill="#FF6400" opacity="0.5"/>
-  <rect x="19" y="16" width="4" height="8" rx="1" fill="#FF6400" opacity="0.25"/>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #fefefe;
+      }
+
+      .cls-2 {
+        fill: #171f36;
+      }
+
+      .cls-3 {
+        fill: #ff640a;
+      }
+    </style>
+  </defs>
+  <rect class="cls-1" x="0" width="32.02" height="32"/>
+  <g>
+    <polygon class="cls-2" points="15.88 20.17 9.4 13.41 9.4 23.26 5.98 23.27 5.98 8.83 9.86 8.83 18.62 18.04 18.62 23.04 15.88 20.17"/>
+    <polygon class="cls-3" points="16.3 12.34 15.7 11.71 15.31 11.31 14.84 10.81 14.36 10.31 13.99 9.91 13.54 9.45 12.99 8.86 26.09 8.86 26.09 12.34 22.52 12.34 22.52 23.26 19.21 23.26 19.21 12.34 16.3 12.34"/>
+  </g>
 </svg>

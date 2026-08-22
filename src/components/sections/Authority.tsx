@@ -25,11 +25,11 @@ const attributes = [
 export function Authority() {
   return (
     <section
-      className="bg-novo-navy section-py relative overflow-hidden"
+      className="bg-novo-white section-py relative overflow-hidden"
       aria-labelledby="authority-heading"
     >
       <div
-        className="absolute inset-0 bg-grid-white opacity-30"
+        className="absolute inset-0 bg-grid-dark opacity-40"
         style={{ backgroundSize: '48px 48px' }}
         aria-hidden="true"
       />
@@ -45,13 +45,13 @@ export function Authority() {
           </Reveal>
 
           <Reveal delay={0.1}>
-            <h2 className="heading-xl text-novo-white mb-6 text-balance" id="authority-heading">
+            <h2 className="heading-xl text-novo-navy mb-6 text-balance" id="authority-heading">
               Uma operação construída por quem entende o campo.
             </h2>
           </Reveal>
 
           <Reveal delay={0.2}>
-            <p className="text-lg text-novo-white/55 leading-relaxed mb-14 max-w-2xl mx-auto">
+            <p className="text-lg text-novo-gray leading-relaxed mb-14 max-w-2xl mx-auto">
               Mais de 10 anos de experiência conectando tecnologia e a rotina de promotores na execução de Trade Marketing para a indústria.
             </p>
           </Reveal>
@@ -61,7 +61,7 @@ export function Authority() {
               <motion.div
                 key={attr.label}
                 variants={staggerItem}
-                className="flex flex-col items-center gap-3 p-8 rounded-2xl bg-novo-graphite border border-novo-white/5"
+                className="flex flex-col items-center gap-3 p-8 rounded-2xl bg-novo-graphite border border-novo-white/5 shadow-card-hover"
               >
                 <span className="text-xs font-semibold tracking-widest uppercase text-novo-gray">
                   {attr.label}
@@ -77,8 +77,8 @@ export function Authority() {
           </StaggerContainer>
 
           <Reveal delay={0.4}>
-            <div className="p-8 rounded-2xl border border-novo-white/8 bg-novo-white/3">
-              <p className="text-novo-white/50 text-sm leading-relaxed max-w-lg mx-auto">
+            <div className="p-8 rounded-2xl border border-novo-navy/8 bg-novo-navy/[0.03]">
+              <p className="text-novo-gray text-sm leading-relaxed max-w-lg mx-auto">
                 Trabalhamos com indústrias de médio porte que precisam de controle real sobre a execução no PDV — sem abrir mão da proximidade e do entendimento do campo.
               </p>
             </div>

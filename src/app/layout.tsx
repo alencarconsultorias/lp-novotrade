@@ -3,11 +3,14 @@ import { Inter } from 'next/font/google'
 import './globals.css'
 import { SITE_CONFIG } from '@/lib/config'
 
+// axes: ['opsz'] pulls in Inter's optical-size axis (Google's variable Inter
+// only ships 'wght' by default), which is what lets the .heading-* utilities
+// in globals.css render as "Inter Display" via font-variation-settings.
 const inter = Inter({
   subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700', '800', '900'],
   variable: '--font-inter',
   display: 'swap',
+  axes: ['opsz'],
 })
 
 export const metadata: Metadata = {

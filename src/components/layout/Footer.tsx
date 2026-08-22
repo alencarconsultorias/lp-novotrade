@@ -12,7 +12,7 @@ export function Footer() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 lg:gap-16 mb-12">
           {/* Brand */}
           <div className="flex flex-col gap-5">
-            <Logo variant="light" className="h-10 w-auto" />
+            <Logo variant="white" className="h-10" />
             <p className="text-novo-white/50 text-sm leading-relaxed max-w-xs">
               {SITE_CONFIG.tagline}
             </p>
