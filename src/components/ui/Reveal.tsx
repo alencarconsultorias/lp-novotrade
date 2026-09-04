@@ -1,8 +1,30 @@
 'use client'
 
-import { motion } from 'framer-motion'
-import { useInView } from 'framer-motion'
-import { useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
+
+/** Dispara `true` uma única vez quando o elemento entra no viewport. */
+export function useInViewOnce<T extends HTMLElement>(rootMargin = '-60px') {
+  const ref = useRef<T>(null)
+  const [inView, setInView] = useState(false)
+
+  useEffect(() => {
+    const el = ref.current
+    if (!el || inView) return
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setInView(true)
+          io.disconnect()
+        }
+      },
+      { rootMargin }
+    )
+    io.observe(el)
+    return () => io.disconnect()
+  }, [inView, rootMargin])
+
+  return { ref, inView }
+}
 
 interface RevealProps {
   children: React.ReactNode
@@ -11,46 +33,36 @@ interface RevealProps {
   direction?: 'up' | 'left' | 'right' | 'none'
 }
 
+/**
+ * Anima a entrada do conteúdo (fade + deslocamento) quando ele entra no
+ * viewport. Implementado com IntersectionObserver + transições CSS — respeita
+ * `prefers-reduced-motion` automaticamente (ver globals.css).
+ */
 export function Reveal({
   children,
   delay = 0,
   className = '',
   direction = 'up',
 }: RevealProps) {
-  const ref = useRef(null)
-  const isInView = useInView(ref, { once: true, margin: '-60px' })
-
-  const variants = {
-    hidden: {
-      opacity: 0,
-      y: direction === 'up' ? 28 : 0,
-      x: direction === 'left' ? -28 : direction === 'right' ? 28 : 0,
-    },
-    visible: {
-      opacity: 1,
-      y: 0,
-      x: 0,
-    },
-  }
+  const { ref, inView } = useInViewOnce<HTMLDivElement>()
 
   return (
-    <motion.div
+    <div
       ref={ref}
-      initial="hidden"
-      animate={isInView ? 'visible' : 'hidden'}
-      variants={variants}
-      transition={{
-        duration: 0.55,
-        delay,
-        ease: [0.25, 0.46, 0.45, 0.94],
-      }}
-      className={className}
+      className={`reveal ${className}`}
+      data-direction={direction}
+      data-shown={inView || undefined}
+      style={delay ? { transitionDelay: `${delay}s` } : undefined}
     >
       {children}
-    </motion.div>
+    </div>
   )
 }
 
+/**
+ * Revela os filhos diretos em cascata. Cada filho recebe um atraso incremental
+ * de `staggerDelay` segundos (ver regras `.stagger` em globals.css).
+ */
 export function StaggerContainer({
   children,
   className = '',
@@ -60,26 +72,16 @@ export function StaggerContainer({
   className?: string
   staggerDelay?: number
 }) {
-  const ref = useRef(null)
-  const isInView = useInView(ref, { once: true, margin: '-60px' })
+  const { ref, inView } = useInViewOnce<HTMLDivElement>()
 
   return (
-    <motion.div
+    <div
       ref={ref}
-      initial="hidden"
-      animate={isInView ? 'visible' : 'hidden'}
-      variants={{
-        visible: { transition: { staggerChildren: staggerDelay } },
-        hidden: {},
-      }}
-      className={className}
+      className={`stagger ${className}`}
+      data-shown={inView || undefined}
+      style={{ '--stagger': `${staggerDelay}s` } as React.CSSProperties}
     >
       {children}
-    </motion.div>
+    </div>
   )
-}
-
-export const staggerItem = {
-  hidden: { opacity: 0, y: 24 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.25, 0.46, 0.45, 0.94] } },
 }

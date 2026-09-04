@@ -1,14 +1,23 @@
+'use client'
+
 import Link from 'next/link'
-import { WHATSAPP_URL } from '@/lib/config'
+import { WHATSAPP_URL, type CTASource } from '@/lib/config'
+import { trackWhatsAppClick } from '@/lib/analytics'
 
 interface CTAButtonProps {
-  variant?: 'primary' | 'secondary' | 'ghost-dark'
+  /** `link` não aplica estilo de botão — use `className` para estilizar. */
+  variant?: 'primary' | 'secondary' | 'ghost-dark' | 'link'
   href?: string
   children: React.ReactNode
   className?: string
   onClick?: () => void
   isWhatsApp?: boolean
+  /** Origem do CTA — obrigatória quando `isWhatsApp`, alimenta o evento de analytics. */
+  source?: CTASource
+  /** Ícone à esquerda. Se omitido e `isWhatsApp`, usa o ícone do WhatsApp. */
   icon?: React.ReactNode
+  /** `false` remove o ícone padrão do WhatsApp. */
+  showIcon?: boolean
 }
 
 export function CTAButton({
@@ -18,14 +27,25 @@ export function CTAButton({
   className = '',
   onClick,
   isWhatsApp = false,
+  source,
   icon,
+  showIcon = true,
 }: CTAButtonProps) {
   const target = isWhatsApp ? WHATSAPP_URL : href
-  const className_ = `btn-${variant} focus-brand ${className}`
+  const base = variant === 'link' ? 'focus-brand' : `btn-${variant} focus-brand`
+  const classes = `${base} ${className}`.trim()
+  const resolvedIcon =
+    icon ??
+    (isWhatsApp && showIcon ? <WhatsAppIcon className="w-5 h-5" /> : null)
+
+  const handleClick = () => {
+    if (isWhatsApp && source) trackWhatsAppClick(source)
+    onClick?.()
+  }
 
   const content = (
     <>
-      {icon}
+      {resolvedIcon}
       {children}
     </>
   )
@@ -34,7 +54,8 @@ export function CTAButton({
     return (
       <Link
         href={target}
-        className={className_}
+        className={classes}
+        onClick={handleClick}
         target={isWhatsApp ? '_blank' : undefined}
         rel={isWhatsApp ? 'noopener noreferrer' : undefined}
       >
@@ -44,13 +65,17 @@ export function CTAButton({
   }
 
   return (
-    <button className={className_} onClick={onClick} type="button">
+    <button className={classes} onClick={handleClick} type="button">
       {content}
     </button>
   )
 }
 
-export function WhatsAppIcon({ className = 'w-5 h-5' }: { className?: string }) {
+export function WhatsAppIcon({
+  className = 'w-5 h-5',
+}: {
+  className?: string
+}) {
   return (
     <svg
       className={className}

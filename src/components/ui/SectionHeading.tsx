@@ -1,8 +1,5 @@
-'use client'
-
-import { motion } from 'framer-motion'
-import { useInView } from 'framer-motion'
-import { useRef } from 'react'
+import { Reveal } from './Reveal'
+import { Eyebrow } from './Eyebrow'
 
 interface SectionHeadingProps {
   label?: string
@@ -10,6 +7,7 @@ interface SectionHeadingProps {
   subtitle?: string | React.ReactNode
   align?: 'left' | 'center'
   variant?: 'dark' | 'light'
+  size?: 'xl' | 'display'
   className?: string
   id?: string
 }
@@ -20,43 +18,36 @@ export function SectionHeading({
   subtitle,
   align = 'center',
   variant = 'dark',
+  size = 'xl',
   className = '',
   id,
 }: SectionHeadingProps) {
-  const ref = useRef(null)
-  const isInView = useInView(ref, { once: true, margin: '-80px' })
-
   const isDark = variant === 'dark'
-  const alignClass = align === 'center' ? 'text-center items-center' : 'text-left items-start'
+  const alignClass =
+    align === 'center' ? 'text-center items-center' : 'text-left items-start'
+  const headingClass = size === 'display' ? 'heading-display' : 'heading-xl'
+  const centerMargin = align === 'center' ? 'mx-auto' : ''
 
   return (
-    <motion.div
-      ref={ref}
-      initial={{ opacity: 0, y: 32 }}
-      animate={isInView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.6, ease: [0.25, 0.46, 0.45, 0.94] }}
-      className={`flex flex-col gap-4 ${alignClass} ${className}`}
-    >
-      {label && (
-        <span className="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.15em] uppercase text-novo-orange">
-          <span className="w-5 h-px bg-novo-orange" aria-hidden="true" />
-          {label}
-          <span className="w-5 h-px bg-novo-orange" aria-hidden="true" />
-        </span>
-      )}
+    <Reveal className={`flex flex-col gap-4 ${alignClass} ${className}`}>
+      {label && <Eyebrow rule="double">{label}</Eyebrow>}
       <h2
         id={id}
-        className={`heading-xl text-balance ${isDark ? 'text-novo-navy' : 'text-novo-white'} max-w-3xl ${align === 'center' ? 'mx-auto' : ''}`}
+        className={`${headingClass} text-balance ${
+          isDark ? 'text-novo-navy' : 'text-novo-white'
+        } max-w-3xl ${centerMargin}`}
       >
         {title}
       </h2>
       {subtitle && (
         <p
-          className={`text-lg leading-relaxed max-w-2xl ${isDark ? 'text-novo-gray' : 'text-novo-white/60'} ${align === 'center' ? 'mx-auto' : ''}`}
+          className={`text-lg leading-relaxed max-w-2xl ${
+            isDark ? 'text-novo-gray' : 'text-novo-white/60'
+          } ${centerMargin}`}
         >
           {subtitle}
         </p>
       )}
-    </motion.div>
+    </Reveal>
   )
 }

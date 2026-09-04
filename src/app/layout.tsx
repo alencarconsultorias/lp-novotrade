@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { Inter } from 'next/font/google'
+import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
 import { SITE_CONFIG } from '@/lib/config'
 
@@ -34,20 +35,11 @@ export const metadata: Metadata = {
     siteName: SITE_CONFIG.name,
     title: 'Novo Trade | Trade Marketing Inteligente',
     description: SITE_CONFIG.description,
-    images: [
-      {
-        url: '/og-image.png',
-        width: 1200,
-        height: 630,
-        alt: 'Novo Trade — Onde a Gôndola vira Inteligência',
-      },
-    ],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Novo Trade | Trade Marketing Inteligente',
     description: SITE_CONFIG.description,
-    images: ['/og-image.png'],
   },
   robots: {
     index: true,
@@ -60,6 +52,23 @@ export const metadata: Metadata = {
   },
 }
 
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: SITE_CONFIG.name,
+  description: SITE_CONFIG.description,
+  url: SITE_CONFIG.url,
+  logo: `${SITE_CONFIG.url}/nt-extensive.png`,
+  slogan: SITE_CONFIG.tagline,
+  areaServed: 'BR',
+  contactPoint: {
+    '@type': 'ContactPoint',
+    contactType: 'commercial',
+    telephone: '+55-14-99888-1015',
+    availableLanguage: 'Portuguese',
+  },
+}
+
 export default function RootLayout({
   children,
 }: {
@@ -67,26 +76,14 @@ export default function RootLayout({
 }) {
   return (
     <html lang="pt-BR" className={inter.variable}>
-      <head>
+      <body className="font-sans">
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              '@context': 'https://schema.org',
-              '@type': 'Organization',
-              name: 'Novo Trade',
-              description: SITE_CONFIG.description,
-              url: SITE_CONFIG.url,
-              contactPoint: {
-                '@type': 'ContactPoint',
-                contactType: 'commercial',
-                availableLanguage: 'Portuguese',
-              },
-            }),
-          }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-      </head>
-      <body className="font-sans">{children}</body>
+        {children}
+        <Analytics />
+      </body>
     </html>
   )
 }

@@ -1,4 +1,3 @@
-// ⚠️  VALIDAR NÚMERO ANTES DO DEPLOY — número pendente de confirmação
 const WHATSAPP_RAW = '5514998881015'
 
 const WHATSAPP_MESSAGE = encodeURIComponent(
@@ -6,6 +5,17 @@ const WHATSAPP_MESSAGE = encodeURIComponent(
 )
 
 export const WHATSAPP_URL = `https://wa.me/${WHATSAPP_RAW}?text=${WHATSAPP_MESSAGE}`
+
+// Rótulo de origem de cada CTA de WhatsApp — usado no evento de analytics
+// (`whatsapp_click`) para saber qual seção converteu.
+export type CTASource =
+  | 'hero'
+  | 'header-desktop'
+  | 'header-mobile'
+  | 'footer'
+  | 'operation-models'
+  | 'final-cta'
+  | 'fab'
 
 export const NAV_LINKS = [
   { label: 'Soluções', href: '#solucoes' },

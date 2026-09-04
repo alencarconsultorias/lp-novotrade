@@ -1,9 +1,7 @@
-'use client'
-
-import Link from 'next/link'
 import { Reveal } from '@/components/ui/Reveal'
-import { WhatsAppIcon } from '@/components/ui/CTAButton'
-import { WHATSAPP_URL } from '@/lib/config'
+import { SectionHeading } from '@/components/ui/SectionHeading'
+import { GridBackdrop } from '@/components/ui/GridBackdrop'
+import { CTAButton } from '@/components/ui/CTAButton'
 
 export function FinalCTA() {
   return (
@@ -15,53 +13,45 @@ export function FinalCTA() {
       {/* Gradiente de profundidade */}
       <div
         className="absolute inset-0"
-        style={{ background: 'radial-gradient(ellipse 70% 60% at 50% 0%, rgba(255,100,0,0.09) 0%, transparent 70%)' }}
+        style={{
+          background:
+            'radial-gradient(ellipse 70% 60% at 50% 0%, rgba(255,100,0,0.09) 0%, transparent 70%)',
+        }}
         aria-hidden="true"
       />
-      <div
-        className="absolute inset-0 bg-grid-dark opacity-40"
-        style={{ backgroundSize: '48px 48px' }}
-        aria-hidden="true"
-      />
+      <GridBackdrop opacity={40} />
 
       <div className="container-brand relative z-10 text-center">
-        <Reveal>
-          <span className="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.15em] uppercase text-novo-orange mb-8">
-            <span className="w-8 h-px bg-novo-orange" aria-hidden="true" />
-            Fale com a Novo Trade
-            <span className="w-8 h-px bg-novo-orange" aria-hidden="true" />
-          </span>
-        </Reveal>
+        <SectionHeading
+          label="Fale com a Novo Trade"
+          size="display"
+          title={
+            <>
+              Sua gôndola já gera informação.
+              <br />
+              <span className="text-novo-gray">
+                A questão é se você está conseguindo enxergá-la.
+              </span>
+            </>
+          }
+          subtitle="Conecte execução, evidências e dados em uma operação de Trade Marketing construída para sua indústria."
+          id="finalcta-heading"
+          className="mb-10"
+        />
 
         <Reveal delay={0.1}>
-          <h2 className="heading-display text-novo-navy mb-6 text-balance max-w-3xl mx-auto" id="finalcta-heading">
-            Sua gôndola já gera informação.
-            <br />
-            <span className="text-novo-gray">A questão é se você está conseguindo enxergá-la.</span>
-          </h2>
-        </Reveal>
-
-        <Reveal delay={0.2}>
-          <p className="text-lg text-novo-gray leading-relaxed max-w-xl mx-auto mb-10">
-            Conecte execução, evidências e dados em uma operação de Trade Marketing construída para sua indústria.
-          </p>
-        </Reveal>
-
-        <Reveal delay={0.3}>
           <div className="flex flex-col sm:flex-row gap-4 justify-center mb-14">
-            <Link
-              href={WHATSAPP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-primary text-base py-4 px-8 focus-brand shadow-glow-orange"
+            <CTAButton
+              isWhatsApp
+              source="final-cta"
+              className="text-base py-4 px-8 shadow-glow-orange"
             >
-              <WhatsAppIcon className="w-5 h-5" />
               Falar com a Novo Trade
-            </Link>
+            </CTAButton>
           </div>
         </Reveal>
 
-        <Reveal delay={0.4}>
+        <Reveal delay={0.2}>
           <div className="pt-10 border-t border-novo-navy/10">
             <p className="text-sm text-novo-gray/70 font-medium tracking-wide">
               Presença que protege. Performance que transforma.

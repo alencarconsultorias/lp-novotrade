@@ -1,8 +1,5 @@
-'use client'
-
 import { SectionHeading } from '@/components/ui/SectionHeading'
-import { StaggerContainer, staggerItem } from '@/components/ui/Reveal'
-import { motion } from 'framer-motion'
+import { StaggerContainer } from '@/components/ui/Reveal'
 
 const benefits = [
   'Mais controle sobre a execução em campo',
@@ -18,6 +15,7 @@ const benefits = [
 export function Benefits() {
   return (
     <section
+      id="diferenciais"
       className="bg-novo-white section-py"
       aria-labelledby="benefits-heading"
     >
@@ -44,7 +42,9 @@ export function Benefits() {
                 </p>
                 <div className="mt-8 pt-8 border-t border-novo-white/8">
                   <p className="text-sm text-novo-white/40 leading-relaxed">
-                    Presença que protege.<br />Performance que transforma.
+                    Presença que protege.
+                    <br />
+                    Performance que transforma.
                   </p>
                 </div>
               </div>
@@ -61,20 +61,35 @@ export function Benefits() {
               id="benefits-heading"
             />
 
-            <StaggerContainer className="mt-10 flex flex-col gap-3" staggerDelay={0.07}>
+            <StaggerContainer
+              className="mt-10 flex flex-col gap-3"
+              staggerDelay={0.07}
+            >
               {benefits.map((benefit) => (
-                <motion.div
+                <div
                   key={benefit}
-                  variants={staggerItem}
                   className="flex items-start gap-3 py-3 border-b border-novo-navy/6 last:border-0"
                 >
                   <span className="w-5 h-5 rounded-md bg-novo-orange/10 flex items-center justify-center flex-shrink-0 mt-0.5">
-                    <svg className="w-3 h-3 text-novo-orange" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-                      <path d="M2 6l3 3 5-5" strokeLinecap="round" strokeLinejoin="round" />
+                    <svg
+                      className="w-3 h-3 text-novo-orange"
+                      viewBox="0 0 12 12"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M2 6l3 3 5-5"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
                     </svg>
                   </span>
-                  <span className="text-sm text-novo-graphite leading-relaxed">{benefit}</span>
-                </motion.div>
+                  <span className="text-sm text-novo-graphite leading-relaxed">
+                    {benefit}
+                  </span>
+                </div>
               ))}
             </StaggerContainer>
           </div>
