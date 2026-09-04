@@ -1,23 +1,7 @@
+import Image from 'next/image'
 import { SectionHeading } from '@/components/ui/SectionHeading'
 import { Reveal } from '@/components/ui/Reveal'
 import { GridBackdrop } from '@/components/ui/GridBackdrop'
-
-// Mapa conceitual do Brasil — polígono simplificado para fins visuais.
-// Não representa geograficamente os estados atendidos.
-const MAP_POINTS = [
-  { cx: 245, cy: 90, r: 4 },
-  { cx: 310, cy: 130, r: 3.5 },
-  { cx: 200, cy: 155, r: 4 },
-  { cx: 280, cy: 180, r: 5 },
-  { cx: 350, cy: 165, r: 3 },
-  { cx: 160, cy: 220, r: 3.5 },
-  { cx: 240, cy: 240, r: 6 },
-  { cx: 320, cy: 230, r: 4 },
-  { cx: 200, cy: 290, r: 3.5 },
-  { cx: 270, cy: 300, r: 3 },
-  { cx: 180, cy: 350, r: 4 },
-  { cx: 230, cy: 370, r: 3.5 },
-]
 
 function BrazilMap() {
   return (
@@ -25,26 +9,14 @@ function BrazilMap() {
       className="relative flex items-center justify-center"
       aria-hidden="true"
     >
-      <svg
-        viewBox="0 0 480 440"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        className="w-full max-w-[400px] mx-auto"
-      >
-        <path
-          d="M240 60 L290 70 L340 95 L370 130 L380 170 L370 200 L390 230 L380 270 L360 300 L330 330 L300 360 L270 390 L245 410 L220 390 L190 360 L160 320 L140 280 L130 240 L140 200 L120 165 L130 130 L150 100 L175 80 L210 65 Z"
-          stroke="#24324A"
-          strokeWidth="1.5"
-          fill="rgba(36,50,74,0.3)"
-        />
-
-        {MAP_POINTS.map(({ cx, cy, r }, i) => (
-          <g key={i}>
-            <circle cx={cx} cy={cy} r={r + 4} fill="rgba(255,100,0,0.08)" />
-            <circle cx={cx} cy={cy} r={r} fill="#FF6400" opacity={0.7} />
-          </g>
-        ))}
-      </svg>
+      <Image
+        src="/map-brasil.png"
+        alt=""
+        width={800}
+        height={800}
+        sizes="(max-width: 1024px) 100vw, 480px"
+        className="w-full max-w-[480px] h-auto mx-auto"
+      />
     </div>
   )
 }
