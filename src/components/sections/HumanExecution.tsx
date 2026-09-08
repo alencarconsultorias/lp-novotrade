@@ -166,8 +166,8 @@ export function HumanExecution() {
               {pillars.map((item, i) => (
                 <Reveal key={item.label} delay={0.15 + i * 0.08}>
                   <div className="flex gap-4">
-                    <div className="flex-shrink-0 w-20">
-                      <span className="text-xs font-bold text-novo-orange tracking-wide uppercase">
+                    <div className="flex-shrink-0 w-28">
+                      <span className="inline-block text-xs font-bold text-novo-orange tracking-wide uppercase break-words leading-tight">
                         {item.label}
                       </span>
                     </div>
