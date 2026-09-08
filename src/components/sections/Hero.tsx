@@ -1,13 +1,32 @@
 import Link from 'next/link'
 import { CTAButton } from '@/components/ui/CTAButton'
 
-const FIELD_NODES = [
-  { cx: 120, cy: 155 },
-  { cx: 340, cy: 130 },
-  { cx: 370, cy: 280 },
-  { cx: 155, cy: 290 },
-  { cx: 230, cy: 80 },
-]
+const CENTER = 240
+const MID = 210
+
+function polar(deg: number, r: number): [number, number] {
+  const a = (deg * Math.PI) / 180
+  return [
+    Math.round((CENTER + r * Math.cos(a)) * 10) / 10,
+    Math.round((MID + r * Math.sin(a)) * 10) / 10,
+  ]
+}
+
+// PDVs em órbita — cinco pontos de campo girando ao redor do hub
+const ORBIT_NODES = [-90, -18, 54, 126, 198].map((deg) => {
+  const [x, y] = polar(deg, 120)
+  return { x, y }
+})
+
+// Marcas dos três pilares (tecnologia · gestão · execução) no anel externo
+const PILLAR_TICKS = [-90, 30, 150].map((deg) => {
+  const [x1, y1] = polar(deg, 150)
+  const [x2, y2] = polar(deg, 172)
+  return { x1, y1, x2, y2 }
+})
+
+// Rastro do setor de varredura — 55° atrás da borda de ataque (0°)
+const [SWEEP_TAIL_X, SWEEP_TAIL_Y] = polar(-55, 160)
 
 function HeroVisual() {
   return (
@@ -21,48 +40,119 @@ function HeroVisual() {
         xmlns="http://www.w3.org/2000/svg"
         className="w-full max-w-[480px] mx-auto"
       >
-        {/* Círculo externo — território/cobertura */}
-        <circle cx="240" cy="210" r="160" stroke="#24324A" strokeWidth="1" />
-        <circle
-          cx="240"
-          cy="210"
-          r="120"
-          stroke="#24324A"
-          strokeWidth="0.5"
-          strokeDasharray="4 6"
-        />
+        <defs>
+          <radialGradient
+            id="hero-sweep-grad"
+            cx={CENTER}
+            cy={MID}
+            r="160"
+            gradientUnits="userSpaceOnUse"
+          >
+            <stop offset="0" stopColor="#FF6400" stopOpacity="0.28" />
+            <stop offset="1" stopColor="#FF6400" stopOpacity="0" />
+          </radialGradient>
+        </defs>
 
-        {/* Linhas de conexão — campo para dados */}
-        {FIELD_NODES.map((n, i) => (
+        {/* Anel externo — território / cobertura 360° */}
+        <circle cx={CENTER} cy={MID} r="160" stroke="#24324A" strokeWidth="1" />
+
+        {/* Marcas dos três pilares */}
+        {PILLAR_TICKS.map((t, i) => (
           <line
-            key={i}
-            className="hero-line"
-            x1={n.cx}
-            y1={n.cy}
-            x2="240"
-            y2="210"
+            key={`tick-${i}`}
+            x1={t.x1}
+            y1={t.y1}
+            x2={t.x2}
+            y2={t.y2}
             stroke="#FF6400"
-            strokeWidth="1"
-            strokeOpacity="0.5"
-            pathLength={1}
-            style={{ animationDelay: `${0.5 + i * 0.15}s` }}
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeOpacity="0.7"
           />
         ))}
 
-        {/* Hub central */}
+        {/* Anel tracejado interno — rotação lenta reversa */}
+        <g className="hero-rotate hero-ring-slow">
+          <circle
+            cx={CENTER}
+            cy={MID}
+            r="120"
+            stroke="#24324A"
+            strokeWidth="0.5"
+            strokeDasharray="4 6"
+          />
+        </g>
+
+        {/* Varredura radar — monitoramento 360° contínuo */}
+        <g className="hero-rotate hero-sweep">
+          <path
+            d={`M${CENTER} ${MID} L${SWEEP_TAIL_X} ${SWEEP_TAIL_Y} A160 160 0 0 1 400 ${MID} Z`}
+            fill="url(#hero-sweep-grad)"
+          />
+        </g>
+
+        {/* Cometa percorrendo os 360° do anel externo */}
         <circle
-          cx="240"
-          cy="210"
+          className="hero-trace"
+          cx={CENTER}
+          cy={MID}
+          r="160"
+          stroke="#FF6400"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeDasharray="120 886"
+        />
+
+        {/* Órbita de PDVs — campo alimentando o hub */}
+        <g className="hero-rotate hero-orbit">
+          {ORBIT_NODES.map((n, i) => (
+            <line
+              key={`line-${i}`}
+              className="hero-line"
+              x1={n.x}
+              y1={n.y}
+              x2={CENTER}
+              y2={MID}
+              stroke="#FF6400"
+              strokeWidth="1"
+              strokeOpacity="0.5"
+              pathLength={1}
+              style={{ animationDelay: `${0.5 + i * 0.15}s` }}
+            />
+          ))}
+          {ORBIT_NODES.map((n, i) => (
+            <g
+              key={`node-${i}`}
+              className="hero-node"
+              style={{ animationDelay: `${i * 0.4}s` }}
+            >
+              <circle
+                cx={n.x}
+                cy={n.y}
+                r="7"
+                fill="#24324A"
+                stroke="#687280"
+                strokeWidth="1"
+              />
+              <circle cx={n.x} cy={n.y} r="3" fill="#FF6400" />
+            </g>
+          ))}
+        </g>
+
+        {/* Hub central — a gôndola virando inteligência */}
+        <circle
+          cx={CENTER}
+          cy={MID}
           r="16"
           fill="#24324A"
           stroke="#FF6400"
           strokeWidth="1.5"
         />
-        <circle cx="240" cy="210" r="8" fill="#FF6400" />
+        <circle cx={CENTER} cy={MID} r="8" fill="#FF6400" />
         <circle
           className="hero-pulse"
-          cx="240"
-          cy="210"
+          cx={CENTER}
+          cy={MID}
           r="28"
           fill="none"
           stroke="#FF6400"
@@ -70,23 +160,8 @@ function HeroVisual() {
           strokeOpacity="0.3"
         />
 
-        {/* Nós de campo — PDVs */}
-        {FIELD_NODES.map((n, i) => (
-          <g key={`node-${i}`}>
-            <circle
-              cx={n.cx}
-              cy={n.cy}
-              r="7"
-              fill="#24324A"
-              stroke="#687280"
-              strokeWidth="1"
-            />
-            <circle cx={n.cx} cy={n.cy} r="3" fill="#687280" />
-          </g>
-        ))}
-
         {/* Badge flutuante — check de visita */}
-        <g>
+        <g className="hero-float">
           <rect
             x="280"
             y="58"
@@ -126,7 +201,7 @@ function HeroVisual() {
         </g>
 
         {/* Badge flutuante — coleta de dados */}
-        <g>
+        <g className="hero-float-delayed">
           <rect
             x="50"
             y="310"
