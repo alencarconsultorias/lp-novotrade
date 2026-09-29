@@ -36,7 +36,7 @@ export function WhatsAppFAB() {
       tabIndex={visible ? undefined : -1}
       data-visible={visible || undefined}
       onClick={() => trackWhatsAppClick('fab')}
-      className="fab-whatsapp fixed bottom-6 right-6 z-50 flex items-center gap-2.5 rounded-full bg-novo-navy px-5 py-3.5 text-sm font-semibold text-white shadow-lg transition-all duration-300 hover:bg-novo-graphite hover:shadow-xl focus-brand"
+      className="fab-whatsapp fixed bottom-6 right-6 z-50 flex items-center gap-2.5 rounded-full bg-novo-navy px-5 py-3.5 text-sm font-semibold text-white ring-1 ring-novo-white/15 shadow-lg transition-all duration-300 hover:bg-novo-graphite hover:shadow-xl focus-brand"
       style={{ minHeight: '3rem' }}
     >
       <WhatsAppIcon className="w-5 h-5 text-novo-orange flex-shrink-0" />

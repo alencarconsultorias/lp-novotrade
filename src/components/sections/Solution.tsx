@@ -92,16 +92,26 @@ export function Solution() {
   return (
     <section
       id="solucoes"
-      className="bg-novo-white section-py relative overflow-hidden"
+      className="bg-novo-navy section-py relative overflow-hidden"
       aria-labelledby="solution-heading"
     >
+      {/* Brilho de marca no topo */}
+      <div
+        className="absolute inset-0"
+        style={{
+          background:
+            'radial-gradient(ellipse 60% 50% at 50% 0%, rgba(255,100,0,0.12) 0%, transparent 70%)',
+        }}
+        aria-hidden="true"
+      />
+
       {/* Linha de destaque lateral */}
       <div
         className="absolute left-0 top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-novo-orange/25 to-transparent"
         aria-hidden="true"
       />
 
-      <div className="container-brand">
+      <div className="container-brand relative z-10">
         <SectionHeading
           label="Nossa proposta"
           title={
@@ -112,6 +122,7 @@ export function Solution() {
             </>
           }
           subtitle="A Novo Trade integra campo, tecnologia e gestão em uma operação que transforma execução em informação — e informação em vantagem competitiva."
+          variant="light"
           id="solution-heading"
         />
 
@@ -122,7 +133,7 @@ export function Solution() {
           {pillars.map((pillar) => (
             <div
               key={pillar.number}
-              className="group relative flex flex-col gap-6 p-8 rounded-brand bg-novo-graphite border border-novo-white/5 hover:border-novo-orange/30 shadow-card hover:shadow-card-hover transition-all duration-300"
+              className="group relative flex flex-col gap-6 p-8 rounded-brand bg-novo-graphite/60 border border-novo-white/10 hover:border-novo-orange/40 shadow-card hover:shadow-card-hover transition-all duration-300"
             >
               {/* Número decorativo */}
               <span

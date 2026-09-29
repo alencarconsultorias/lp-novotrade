@@ -99,26 +99,36 @@ const steps = [
   },
 ]
 
+/** Linha contínua que liga os ícones das etapas (desktop), desenhada da
+ *  esquerda para a direita quando entra no viewport. Vai do centro do 1º ao
+ *  centro do último ícone (colunas iguais → 12,5% de cada lado). */
 function FlowLine() {
   return (
-    <svg
-      viewBox="0 0 100 2"
-      preserveAspectRatio="none"
-      className="hidden lg:block flex-1 h-px mt-14"
-      aria-hidden="true"
+    <Reveal
+      direction="none"
+      delay={0.3}
+      className="hidden lg:block absolute top-7 left-[12.5%] right-[12.5%]"
     >
-      <line
-        x1="0"
-        y1="1"
-        x2="100"
-        y2="1"
-        stroke="#FF6400"
-        strokeWidth="1"
-        strokeOpacity="0.4"
-        strokeDasharray="4 4"
-        vectorEffect="non-scaling-stroke"
-      />
-    </svg>
+      <svg
+        viewBox="0 0 100 2"
+        preserveAspectRatio="none"
+        className="draw-x block w-full h-0.5"
+        style={{ transitionDuration: '1.6s' }}
+        aria-hidden="true"
+      >
+        <line
+          x1="0"
+          y1="1"
+          x2="100"
+          y2="1"
+          stroke="#FF6400"
+          strokeWidth="1.5"
+          strokeOpacity="0.5"
+          strokeDasharray="6 6"
+          vectorEffect="non-scaling-stroke"
+        />
+      </svg>
+    </Reveal>
   )
 }
 
@@ -140,7 +150,8 @@ export function HowItWorks() {
 
         <div className="mt-16">
           {/* Steps */}
-          <div className="flex flex-col lg:flex-row gap-0 lg:gap-0 items-stretch lg:items-start">
+          <div className="relative flex flex-col lg:flex-row gap-0 lg:gap-0 items-stretch lg:items-start">
+            <FlowLine />
             {steps.map((step, index) => (
               <div
                 key={step.number}
@@ -156,12 +167,12 @@ export function HowItWorks() {
                       {step.icon}
                     </div>
                     {index < steps.length - 1 && (
-                      <div className="w-px flex-1 min-h-[3rem] mt-3 bg-gradient-to-b from-novo-orange/40 to-transparent" />
+                      <div className="grow-y w-px flex-1 min-h-[3rem] mt-3 bg-gradient-to-b from-novo-orange/40 to-transparent" />
                     )}
                   </div>
 
                   {/* Desktop icon */}
-                  <div className="hidden lg:flex w-14 h-14 rounded-xl bg-novo-navy items-center justify-center text-novo-orange mb-2">
+                  <div className="relative z-10 hidden lg:flex w-14 h-14 rounded-xl bg-novo-navy items-center justify-center text-novo-orange mb-2">
                     {step.icon}
                   </div>
 
@@ -180,9 +191,6 @@ export function HowItWorks() {
                     </p>
                   </div>
                 </Reveal>
-
-                {/* Flow line between steps (desktop) */}
-                {index < steps.length - 1 && <FlowLine />}
               </div>
             ))}
           </div>
@@ -190,7 +198,7 @@ export function HowItWorks() {
           {/* Closing statement */}
           <Reveal
             delay={0.1}
-            className="mt-16 pt-10 border-t border-novo-navy/8 text-center"
+            className="mt-16 pt-10 border-t border-novo-navy/10 text-center"
           >
             <blockquote className="text-lg lg:text-xl text-novo-graphite font-medium italic max-w-2xl mx-auto leading-relaxed text-balance">
               &ldquo;O ponto de venda deixa de ser apenas um lugar de exposição

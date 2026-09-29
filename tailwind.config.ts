@@ -9,7 +9,10 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        'novo-orange': '#FF6400',
+        'novo-orange': {
+          DEFAULT: '#FF6400',
+          600: '#E55B00',
+        },
         'novo-navy': '#0F172A',
         'novo-graphite': '#24324A',
         'novo-gray': '#687280',

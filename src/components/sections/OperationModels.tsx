@@ -61,7 +61,7 @@ export function OperationModels() {
               className={`relative flex flex-col gap-6 p-8 rounded-2xl border transition-all duration-300 ${
                 model.accent
                   ? 'bg-novo-navy border-novo-orange/20'
-                  : 'bg-white border-novo-navy/8 hover:border-novo-orange/20 hover:shadow-card-hover'
+                  : 'bg-white border-novo-navy/10 hover:border-novo-orange/20 hover:shadow-card-hover'
               }`}
             >
               {model.accent && (
@@ -90,7 +90,7 @@ export function OperationModels() {
                 </p>
               </div>
 
-              <ul className="flex flex-col gap-2.5 pt-4 border-t border-novo-white/8">
+              <ul className="flex flex-col gap-2.5 pt-4 border-t border-novo-white/10">
                 {model.highlights.map((item) => (
                   <li key={item} className="flex items-start gap-2.5">
                     <span className="w-4 h-4 rounded flex items-center justify-center flex-shrink-0 mt-0.5 bg-novo-orange/15">

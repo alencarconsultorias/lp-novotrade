@@ -149,13 +149,13 @@ export function Problem() {
         />
 
         <StaggerContainer
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-14"
+          className="scatter grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-14"
           staggerDelay={0.07}
         >
           {problems.map((item) => (
             <div
               key={item.title}
-              className="group relative flex flex-col gap-4 p-6 rounded-brand border border-novo-navy/8 bg-white hover:border-novo-orange/30 hover:shadow-card-hover transition-all duration-300"
+              className="group relative flex flex-col gap-4 p-6 rounded-brand border border-novo-navy/10 bg-white hover:border-novo-orange/30 hover:shadow-card-hover transition-all duration-300"
             >
               <div className="w-10 h-10 rounded-lg bg-novo-navy/5 flex items-center justify-center text-novo-gray group-hover:bg-novo-orange/10 group-hover:text-novo-orange transition-colors duration-300">
                 {item.icon}

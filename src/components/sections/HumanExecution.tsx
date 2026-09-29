@@ -70,7 +70,7 @@ function PhoneShowcase() {
       <div className="absolute w-48 h-48 rounded-full bg-novo-orange/15 blur-3xl" />
 
       {/* Celular */}
-      <div className="relative w-[52%] max-w-[190px] rounded-[2rem] bg-novo-navy border border-novo-white/12 shadow-card-hover p-2.5">
+      <div className="relative w-[52%] max-w-[190px] rounded-[2rem] bg-novo-navy border border-novo-white/10 shadow-card-hover p-2.5">
         <div className="absolute left-1/2 top-2.5 -translate-x-1/2 w-14 h-1.5 rounded-full bg-novo-white/15" />
         <div className="rounded-[1.4rem] bg-novo-graphite overflow-hidden pt-6 pb-4 px-3">
           {/* Cabeçalho do app */}
@@ -86,7 +86,7 @@ function PhoneShowcase() {
             {appIcons.map((icon) => (
               <div
                 key={icon.label}
-                className="aspect-square rounded-lg bg-novo-white/6 flex items-center justify-center"
+                className="aspect-square rounded-lg bg-novo-white/5 flex items-center justify-center"
               >
                 <svg
                   viewBox="0 0 24 24"
@@ -171,7 +171,7 @@ export function HumanExecution() {
                         {item.label}
                       </span>
                     </div>
-                    <p className="text-sm text-novo-gray leading-relaxed flex-1 border-l border-novo-navy/8 pl-4">
+                    <p className="text-sm text-novo-gray leading-relaxed flex-1 border-l border-novo-navy/10 pl-4">
                       {item.text}
                     </p>
                   </div>
@@ -180,7 +180,7 @@ export function HumanExecution() {
             </div>
 
             <Reveal delay={0.55}>
-              <blockquote className="mt-10 pt-8 border-t border-novo-navy/8">
+              <blockquote className="mt-10 pt-8 border-t border-novo-navy/10">
                 <p className="text-xl font-semibold text-novo-navy italic leading-relaxed">
                   &ldquo;Tecnologia e campo precisam conversar.&rdquo;
                 </p>

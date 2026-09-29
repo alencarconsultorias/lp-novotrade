@@ -3,11 +3,12 @@
 @tailwind utilities;
 
 :root {
-  --novo-orange: #FF6400;
-  --novo-navy: #0F172A;
-  --novo-graphite: #24324A;
+  --novo-orange: #ff6400;
+  --novo-orange-600: #e55b00;
+  --novo-navy: #0f172a;
+  --novo-graphite: #24324a;
   --novo-gray: #687280;
-  --novo-white: #F5F7FA;
+  --novo-white: #f5f7fa;
 
   --radius-brand: 0.625rem;
   --transition-brand: cubic-bezier(0.25, 0.46, 0.45, 0.94);
@@ -143,6 +144,107 @@ body {
   .hero-float-delayed {
     animation: hero-float 6s ease-in-out 1.5s infinite;
   }
+
+  /* Problem — cards entram "desalinhados" e se assentam (dado disperso) */
+  .stagger.scatter > * {
+    transition-duration: 0.7s;
+  }
+  .stagger.scatter > *:nth-child(3n + 1) {
+    transform: translate(-10px, 28px) rotate(-2deg);
+  }
+  .stagger.scatter > *:nth-child(3n + 2) {
+    transform: translate(8px, 36px) rotate(1.5deg);
+  }
+  .stagger.scatter > *:nth-child(3n) {
+    transform: translate(-4px, 20px) rotate(2.5deg);
+  }
+  .stagger.scatter[data-shown] > * {
+    transform: none;
+  }
+
+  /* Elementos que "se constroem" quando o <Reveal> pai entra no viewport.
+     `--i` (índice) escalona o atraso. */
+  .reveal .draw-x,
+  .reveal .grow-y,
+  .reveal .fade-seq {
+    transition:
+      transform 0.8s var(--transition-brand),
+      opacity 0.5s var(--transition-brand);
+    transition-delay: calc(var(--i, 0) * 80ms + 300ms);
+  }
+  .reveal .draw-x {
+    transform: scaleX(0);
+    transform-origin: left center;
+  }
+  .reveal .grow-y {
+    transform: scaleY(0);
+    transform-origin: bottom center;
+  }
+  .reveal .fade-seq {
+    opacity: 0;
+    transform: translateX(-8px);
+  }
+  .reveal[data-shown] .draw-x,
+  .reveal[data-shown] .grow-y,
+  .reveal[data-shown] .fade-seq {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* FinalCTA — halo respirando atrás do botão principal */
+  .cta-halo {
+    animation: cta-halo 3.2s ease-in-out infinite;
+  }
+
+  /* FAB — alguns pulsos ao aparecer, depois fica quieto */
+  .fab-whatsapp[data-visible]::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    animation: fab-nudge 1.8s ease-out 2.5s 3;
+  }
+
+  /* Botão primário — brilho diagonal no hover */
+  .btn-primary::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      110deg,
+      transparent 30%,
+      rgb(255 255 255 / 0.28) 50%,
+      transparent 70%
+    );
+    transform: translateX(-120%);
+    pointer-events: none;
+  }
+  .btn-primary:hover::after {
+    transform: translateX(120%);
+    transition: transform 0.7s var(--transition-brand);
+  }
+}
+
+@keyframes cta-halo {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes fab-nudge {
+  from {
+    box-shadow: 0 0 0 0 rgb(255 100 0 / 0.55);
+  }
+  to {
+    box-shadow: 0 0 0 16px rgb(255 100 0 / 0);
+  }
 }
 
 @keyframes hero-draw {
@@ -276,6 +378,9 @@ body {
 
 @layer components {
   .btn-primary {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
     display: inline-flex;
     align-items: center;
     gap: 0.625rem;
@@ -296,7 +401,7 @@ body {
   }
 
   .btn-primary:hover {
-    background-color: #e55b00;
+    background-color: var(--novo-orange-600);
     transform: translateY(-1px);
     box-shadow: 0 4px 20px rgb(255 100 0 / 0.3);
   }

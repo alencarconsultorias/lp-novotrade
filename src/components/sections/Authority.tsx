@@ -1,6 +1,7 @@
 import { Reveal, StaggerContainer } from '@/components/ui/Reveal'
 import { SectionHeading } from '@/components/ui/SectionHeading'
 import { GridBackdrop } from '@/components/ui/GridBackdrop'
+import { CountUp } from '@/components/ui/CountUp'
 
 const attributes = [
   {
@@ -45,15 +46,15 @@ export function Authority() {
             {attributes.map((attr) => (
               <div
                 key={attr.label}
-                className="flex flex-col items-center gap-3 p-8 rounded-2xl bg-novo-graphite border border-novo-white/5 shadow-card-hover"
+                className="flex flex-col items-center gap-3 p-8 rounded-2xl bg-white border border-novo-navy/10 shadow-card"
               >
-                <span className="text-xs font-semibold tracking-widest uppercase text-novo-white/60">
+                <span className="text-xs font-semibold tracking-widest uppercase text-novo-gray">
                   {attr.label}
                 </span>
                 <span className="text-5xl font-black text-novo-orange tracking-tight">
-                  {attr.value}
+                  <CountUp value={attr.value} />
                 </span>
-                <span className="text-xs text-novo-white/55 text-center leading-relaxed">
+                <span className="text-sm text-novo-gray text-center leading-relaxed">
                   {attr.description}
                 </span>
               </div>
@@ -61,7 +62,7 @@ export function Authority() {
           </StaggerContainer>
 
           <Reveal delay={0.1}>
-            <div className="p-8 rounded-2xl border border-novo-navy/8 bg-novo-navy/[0.03]">
+            <div className="p-8 rounded-2xl border border-novo-navy/10 bg-novo-navy/[0.03]">
               <p className="text-novo-gray text-sm leading-relaxed max-w-lg mx-auto">
                 Trabalhamos com indústrias de médio porte que precisam de
                 controle real sobre a execução no PDV — sem abrir mão da

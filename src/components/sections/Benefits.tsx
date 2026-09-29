@@ -40,7 +40,7 @@ export function Benefits() {
                 <p className="text-5xl font-black text-novo-orange leading-tight tracking-tight">
                   Decisão.
                 </p>
-                <div className="mt-8 pt-8 border-t border-novo-white/8">
+                <div className="mt-8 pt-8 border-t border-novo-white/10">
                   <p className="text-sm text-novo-white/40 leading-relaxed">
                     Presença que protege.
                     <br />
@@ -68,7 +68,7 @@ export function Benefits() {
               {benefits.map((benefit) => (
                 <div
                   key={benefit}
-                  className="flex items-start gap-3 py-3 border-b border-novo-navy/6 last:border-0"
+                  className="flex items-start gap-3 py-3 border-b border-novo-navy/5 last:border-0"
                 >
                   <span className="w-5 h-5 rounded-md bg-novo-orange/10 flex items-center justify-center flex-shrink-0 mt-0.5">
                     <svg
