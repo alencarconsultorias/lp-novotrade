@@ -30,7 +30,7 @@ src/
     sections/        # Hero, Problem, Solution, HowItWorks,
                      # Technology, Benefits, OperationModels,
                      # Coverage, HumanExecution, Authority, FinalCTA
-    ui/              # CTAButton, Eyebrow, GridBackdrop, Logo, Reveal,
+    ui/              # CTAButton, CountUp, Eyebrow, GridBackdrop, HeroGlobe, Logo, Reveal,
                      # SectionHeading, WhatsAppFAB
   lib/
     config.ts        # WHATSAPP_URL, NAV_LINKS, SITE_CONFIG, CTASource — única fonte de verdade
@@ -56,8 +56,11 @@ Escala de tipo: utilitárias `.heading-display`, `.heading-xl`, `.heading-lg`, `
 - **Todas as strings de copy ficam dentro dos próprios componentes de seção** — não há i18n.
 - **Todo CTA de WhatsApp passa por `<CTAButton isWhatsApp source="…">`** (`@/lib/config` + `trackWhatsAppClick`) — não hardcode o link nem duplique `<Link>`.
 - Animações de scroll: `<Reveal>` / `<StaggerContainer>` (CSS + IntersectionObserver, respeitam `prefers-reduced-motion`).
+- Visual do Hero: `<HeroGlobe fallback={<HeroVisual />}>` — globo em Canvas 2D sem dependências; o radar SVG fica como fallback (SSR e `prefers-reduced-motion`).
 - `<SectionHeading>` padroniza `<h2>` + eyebrow (`size="xl" | "display"`); eyebrow avulso → `<Eyebrow>`.
-- Grade decorativa de fundo → `<GridBackdrop>`.
+- Grade decorativa de fundo → `<GridBackdrop>` (`onDark` em seções `bg-novo-navy`).
+- Números animados → `<CountUp value="…">` (SSR já entrega o valor final).
+- Opacidade de cor só com passos da escala do Tailwind 3.4 (`/5`, `/10`, `/15`, `/20`…). `/6`, `/8`, `/12` **não são gerados** e a borda cai no cinza padrão.
 - `<CTAButton>` variantes `primary` / `secondary` / `ghost-dark` / `link`.
 
 ## Comandos

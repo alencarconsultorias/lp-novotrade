@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { CTAButton } from '@/components/ui/CTAButton'
+import { HeroGlobe } from '@/components/ui/HeroGlobe'
 
 const CENTER = 240
 const MID = 210
@@ -343,8 +344,9 @@ export function Hero() {
           </div>
 
           {/* Visual */}
+          {/* Globo em Canvas; o radar SVG é o fallback (SSR / reduced-motion) */}
           <div className="lg:pl-8">
-            <HeroVisual />
+            <HeroGlobe fallback={<HeroVisual />} />
           </div>
         </div>
       </div>
