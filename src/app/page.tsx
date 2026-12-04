@@ -10,6 +10,7 @@ import { OperationModels } from '@/components/sections/OperationModels'
 import { Coverage } from '@/components/sections/Coverage'
 import { HumanExecution } from '@/components/sections/HumanExecution'
 import { Authority } from '@/components/sections/Authority'
+import { QuoteForm } from '@/components/sections/QuoteForm'
 import { FinalCTA } from '@/components/sections/FinalCTA'
 import { WhatsAppFAB } from '@/components/ui/WhatsAppFAB'
 
@@ -21,13 +22,14 @@ export default function Home() {
         <Hero />
         <Problem />
         <Solution />
-        <HowItWorks />
         <Technology />
+        <HowItWorks />
         <Benefits />
         <OperationModels />
         <Coverage />
         <HumanExecution />
         <Authority />
+        <QuoteForm />
         <FinalCTA />
       </main>
       <Footer />
