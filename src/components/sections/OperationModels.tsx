@@ -1,5 +1,5 @@
 import { SectionHeading } from '@/components/ui/SectionHeading'
-import { StaggerContainer } from '@/components/ui/Reveal'
+import { Reveal, StaggerContainer } from '@/components/ui/Reveal'
 import { CTAButton } from '@/components/ui/CTAButton'
 
 const models = [
@@ -16,6 +16,7 @@ const models = [
       'Ideal para expansão de cobertura',
     ],
     accent: false,
+    badge: null,
   },
   {
     title: 'Operação Exclusiva',
@@ -30,8 +31,31 @@ const models = [
       'Ideal para marcas com alta complexidade',
     ],
     accent: true,
+    badge: 'Alta performance',
   },
 ]
+
+const partnerStore = {
+  title: 'Loja Parceira',
+  description:
+    'A loja deixa de ser apenas o ponto de venda e passa a prestar o serviço de execução para o projeto — sendo remunerada por isso.',
+  detail:
+    'Um colaborador da própria loja é treinado pela Novo Trade e realiza as atividades da operação usando nosso aplicativo dentro do PDV.',
+  steps: [
+    {
+      title: 'Loja prestadora',
+      text: 'A loja é remunerada pelo serviço prestado ao projeto.',
+    },
+    {
+      title: 'Colaborador treinado',
+      text: 'A Novo Trade capacita quem executa, dentro da loja.',
+    },
+    {
+      title: 'Execução no app',
+      text: 'Tudo registrado pelo nosso aplicativo, direto no PDV.',
+    },
+  ],
+}
 
 export function OperationModels() {
   return (
@@ -64,17 +88,17 @@ export function OperationModels() {
                   : 'bg-white border-novo-navy/10 hover:border-novo-orange/20 hover:shadow-card-hover'
               }`}
             >
-              {model.accent && (
+              {model.badge && (
                 <div className="absolute top-6 right-6">
                   <span className="text-xs font-semibold tracking-wide text-novo-orange bg-novo-orange/10 px-3 py-1 rounded-full">
-                    Alta performance
+                    {model.badge}
                   </span>
                 </div>
               )}
 
               <div>
                 <h3
-                  className={`text-xl font-bold mb-3 ${model.accent ? 'text-novo-white' : 'text-novo-navy'}`}
+                  className={`text-xl font-bold mb-3 ${model.badge ? 'pt-8' : ''} ${model.accent ? 'text-novo-white' : 'text-novo-navy'}`}
                 >
                   {model.title}
                 </h3>
@@ -120,6 +144,62 @@ export function OperationModels() {
             </div>
           ))}
         </StaggerContainer>
+
+        {/* Destaque: Loja Parceira */}
+        <Reveal className="mt-6">
+          <div
+            className="relative overflow-hidden rounded-2xl border border-novo-orange/40 p-8 lg:p-12 shadow-glow-orange"
+            style={{
+              background:
+                'linear-gradient(135deg, #0F172A 0%, #24324A 60%, #3a2a24 100%)',
+            }}
+          >
+            <div
+              className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-novo-orange/20 blur-3xl"
+              aria-hidden="true"
+            />
+            <div className="relative grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+              <div>
+                <span className="inline-block text-xs font-semibold tracking-wide uppercase text-white bg-novo-orange px-3 py-1 rounded-full mb-5">
+                  Novidade no mercado
+                </span>
+                <h3 className="heading-lg text-novo-white mb-4">
+                  {partnerStore.title}
+                </h3>
+                <p className="text-base leading-relaxed text-novo-white/80 mb-3">
+                  {partnerStore.description}
+                </p>
+                <p className="text-sm leading-relaxed text-novo-white/60 mb-7">
+                  {partnerStore.detail}
+                </p>
+                <CTAButton isWhatsApp source="partner-store">
+                  Quero ser loja parceira
+                </CTAButton>
+              </div>
+
+              <ol className="flex flex-col gap-4">
+                {partnerStore.steps.map((step, i) => (
+                  <li
+                    key={step.title}
+                    className="flex items-start gap-4 rounded-xl border border-novo-white/10 bg-novo-white/5 p-5"
+                  >
+                    <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-novo-orange/15 text-sm font-bold text-novo-orange">
+                      {i + 1}
+                    </span>
+                    <div>
+                      <p className="text-sm font-semibold text-novo-white">
+                        {step.title}
+                      </p>
+                      <p className="mt-1 text-xs text-novo-white/60">
+                        {step.text}
+                      </p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </div>
+        </Reveal>
 
         {/* CTA centralizado */}
         <div className="mt-10 text-center">

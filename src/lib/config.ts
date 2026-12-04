@@ -14,6 +14,7 @@ export type CTASource =
   | 'header-mobile'
   | 'footer'
   | 'operation-models'
+  | 'partner-store'
   | 'final-cta'
   | 'fab'
 
