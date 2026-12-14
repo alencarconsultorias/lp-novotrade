@@ -22,16 +22,14 @@ export function Logo({ className = '', variant = 'default' }: LogoProps) {
   }
 
   return (
-    <span className="inline-flex items-center bg-novo-white rounded-brand px-3 py-1.5">
-      <Image
-        src="/nt-extensive.png"
-        alt="Novo Trade"
-        width={3001}
-        height={1002}
-        sizes="150px"
-        priority
-        className={`w-auto ${className}`}
-      />
-    </span>
+    <Image
+      src="/nt-extensive.png"
+      alt="Novo Trade"
+      width={3001}
+      height={1002}
+      sizes="150px"
+      priority
+      className={`w-auto ${className}`}
+    />
   )
 }
